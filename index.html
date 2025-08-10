@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pisey Smart Shop Invoice</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #invoice-container {
+            width: 300px;
+            height: 521px;
+            position: relative;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+        }
+
+        .background-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        
+        /* === NEW METHOD USING A DIV INSTEAD OF INPUT === */
+        .info-input {
+            position: absolute;
+            background-color: transparent;
+            border: none;
+            outline: none;
+            box-sizing: border-box;
+            font-family: 'Koulen', 'Segoe UI', sans-serif;
+            font-size: 16pt;
+            font-weight: 700;
+            
+            /* Using flexbox for reliable centering inside the div */
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            
+            /* Allows the div to be typed in */
+            -webkit-user-modify: read-write;
+            overflow-wrap: break-word;
+            line-break: after-white-space;
+        }
+        
+        /* Creates a fake placeholder for the contenteditable div */
+        .info-input:empty::before {
+            content: attr(data-placeholder);
+            font-family: 'Segoe UI', sans-serif;
+            color: #888;
+            font-weight: 400;
+            cursor: text;
+        }
+
+        #name-input {
+            top: 196px; 
+            left: 67px;
+            width: 221px;
+            height: 55px; 
+        }
+
+        #location-input {
+            top: 283px; 
+            left: 67px;
+            width: 221px;
+            height: 55px; 
+        }
+
+        #phone-input {
+            top: 373px; 
+            left: 67px;
+            width: 221px;
+            height: 55px; 
+        }
+        
+        #date-input {
+            position: absolute;
+            top: 70px;
+            left: 170px;
+            width: 111px;
+            height: 31px;
+            border: none;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14pt; 
+            font-weight: 700;
+            padding: 0 5px;
+        }
+        
+        #save-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        #save-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="invoice-container">
+        <img src="Demo.png" alt="Invoice Background" class="background-image">
+        
+        <div id="name-input" class="info-input" contenteditable="true" data-placeholder="Enter name..."></div>
+        <div id="location-input" class="info-input" contenteditable="true" data-placeholder="Enter location..."></div>
+        <div id="phone-input" class="info-input" contenteditable="true" data-placeholder="Enter phone..."></div>
+        
+        <input type="date" id="date-input">
+    </div>
+
+    <button id="save-button">Save</button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const saveButton = document.getElementById('save-button');
+            const invoiceContainer = document.getElementById('invoice-container');
+            const dateInput = document.getElementById('date-input');
+
+            // Set the date input to today's date
+            dateInput.value = '2025-08-11';
+
+            saveButton.addEventListener('click', () => {
+                html2canvas(invoiceContainer, {
+                    scale: 2, 
+                    useCORS: true,
+                    
+                    onclone: (clonedDoc) => {
+                        // The placeholder for the divs is now handled by pure CSS,
+                        // so we only need to hide the date picker icon.
+                        const style = clonedDoc.createElement('style');
+                        style.innerHTML = `
+                            #date-input::-webkit-calendar-picker-indicator {
+                                display: none !important;
+                            }
+                        `;
+                        clonedDoc.head.appendChild(style);
+                    }
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.href = canvas.toDataURL('image/png');
+                    link.download = 'Pisey-Invoice.png';
+                    link.click();
+                }).catch(err => {
+                    console.error('Oops, something went wrong!', err);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

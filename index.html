@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pisey Smart Shop</title>
 
-    <!-- Standard Favicons -->
     <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
     <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
     <link rel="icon" type="image/png"
@@ -15,34 +14,23 @@
     <link rel="icon" type="image/png" sizes="16x16"
         href="https://raw.githubusercontent.com/VannyLD/videos/refs/heads/main/favicon-16x16.png">
 
-    <!-- Apple Touch Icons -->
     <link rel="apple-touch-icon" sizes="180x180"
         href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <!-- Optional local fallback -->
-
-    <!-- Android/Chrome Icon -->
-    <link rel="icon" type="image/png" sizes="192x192"
+    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <link rel="icon" type="image/png" sizes="192x192"
         href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <!-- Optional local fallback -->
+    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <link rel="manifest" href="manifest.json">
 
-    <!-- Web App Manifest -->
-    <link rel="manifest" href="manifest.json">
-
-    <!-- iOS Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="DomNak Klen">
 
-    <!-- General Meta -->
     <meta name="theme-color" content="#ffffff">
 
 
-    <!-- Description for Search Engines -->
     <meta name="description"
         content="Perfume Stock management cordially invites you to attend and bless our special occasion.">
     <meta name="robots" content="nofollow, noindex, noarchive, noimageindex">
 
-    <!-- Open Graph Metadata -->
     <meta property="og:locale" content="en_US">
     <meta property="og:type" content="article">
     <meta property="og:title" content="Welcome to Perfume Stock - Domnak Klen Stock">
@@ -59,7 +47,6 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
-    <!-- Twitter Card Metadata -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Perfume Stock - Domnak Klen Stock">
     <meta name="twitter:description"
@@ -68,7 +55,6 @@
         content="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
 
 
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet">
@@ -106,7 +92,7 @@
             border: none;
             outline: none;
             box-sizing: border-box;
-            font-family: 'Koulen', 'Segoe UI', sans-serif;
+            font-family: 'Siemreap', 'Segoe UI', sans-serif;
             font-size: 16pt;
             font-weight: 700;
             
@@ -169,7 +155,7 @@
         #save-button {
             padding: 10px 20px;
             font-size: 16px;
-            font-weight: bold;
+            font-weight: normal;
             color: white;
             background-color: #007bff;
             border: none;
@@ -195,25 +181,65 @@
         <input type="date" id="date-input">
     </div>
 
-    <button id="save-button">Save</button>
+    <button id="save-button">Save Image</button>
 
     <script>
         document.addEventListener('DOMContentLoaded', (event) => {
+            // Get all the elements we need
             const saveButton = document.getElementById('save-button');
             const invoiceContainer = document.getElementById('invoice-container');
             const dateInput = document.getElementById('date-input');
+            const nameInput = document.getElementById('name-input');
+            const locationInput = document.getElementById('location-input');
+            const phoneInput = document.getElementById('phone-input');
 
-            // Set the date input to today's date
-            dateInput.value = '2025-08-11';
+            // --- LOAD DATA FROM LOCALSTORAGE ---
+            // Function to load saved data when the page loads
+            function loadData() {
+                // Load text for name, location, and phone
+                nameInput.textContent = localStorage.getItem('invoiceName') || '';
+                locationInput.textContent = localStorage.getItem('invoiceLocation') || '';
+                phoneInput.textContent = localStorage.getItem('invoicePhone') || '';
 
+                // Load the date, or set to today if no date is saved
+                const savedDate = localStorage.getItem('invoiceDate');
+                if (savedDate) {
+                    dateInput.value = savedDate;
+                } else {
+                    // Set to today's date if nothing is saved
+                    const today = new Date();
+                    const year = today.getFullYear();
+                    const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
+                    const day = String(today.getDate()).padStart(2, '0');
+                    dateInput.value = `${year}-${month}-${day}`;
+                }
+            }
+
+            // --- SAVE DATA TO LOCALSTORAGE ---
+            // Add event listeners to save data whenever it changes
+            nameInput.addEventListener('input', () => {
+                localStorage.setItem('invoiceName', nameInput.textContent);
+            });
+            locationInput.addEventListener('input', () => {
+                localStorage.setItem('invoiceLocation', locationInput.textContent);
+            });
+            phoneInput.addEventListener('input', () => {
+                localStorage.setItem('invoicePhone', phoneInput.textContent);
+            });
+            dateInput.addEventListener('input', () => {
+                localStorage.setItem('invoiceDate', dateInput.value);
+            });
+
+            // Call loadData when the page is ready
+            loadData();
+
+            // --- HTML2CANVAS LOGIC (unchanged) ---
             saveButton.addEventListener('click', () => {
                 html2canvas(invoiceContainer, {
                     scale: 2, 
                     useCORS: true,
                     
                     onclone: (clonedDoc) => {
-                        // The placeholder for the divs is now handled by pure CSS,
-                        // so we only need to hide the date picker icon.
                         const style = clonedDoc.createElement('style');
                         style.innerHTML = `
                             #date-input::-webkit-calendar-picker-indicator {

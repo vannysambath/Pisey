@@ -3,61 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pisey Smart Shop</title>
-
-    <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png"
-        href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png" sizes="32x32"
-        href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png" sizes="16x16"
-        href="https://raw.githubusercontent.com/VannyLD/videos/refs/heads/main/favicon-16x16.png">
-
-    <link rel="apple-touch-icon" sizes="180x180"
-        href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <link rel="icon" type="image/png" sizes="192x192"
-        href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png"> <link rel="manifest" href="manifest.json">
-
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="DomNak Klen">
-
-    <meta name="theme-color" content="#ffffff">
-
-
-    <meta name="description"
-        content="Perfume Stock management cordially invites you to attend and bless our special occasion.">
-    <meta name="robots" content="nofollow, noindex, noarchive, noimageindex">
-
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="Welcome to Perfume Stock - Domnak Klen Stock">
-    <meta property="og:description"
-        content="Perfume Stock management cordially invites you to attend and bless our special occasion.">
-    <meta property="og:url" content="Files/">
-    <meta property="og:site_name" content="Perfume Stock - Domnak Klen Stock">
-    <meta property="og:image"
-        content="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <meta property="og:image:secure_url"
-        content="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-    <meta property="og:image:alt" content="Perfume Stock Display Image">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Perfume Stock - Domnak Klen Stock">
-    <meta name="twitter:description"
-        content="Perfume Stock management cordially invites you to attend and bless our special occasion.">
-    <meta name="twitter:image"
-        content="https://raw.githubusercontent.com/vannysambath/Pisey/refs/heads/main/Pisey.png">
-
+    <title>Pisey Smart Shop - Invoice Generator</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Bokor&family=Koulen&family=Moul&family=Nokora:wght@400;700&family=Siemreap&family=Suwannaphum:wght@400;700&display=swap" rel="stylesheet">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
@@ -71,12 +21,44 @@
             padding: 20px;
         }
 
+        /* --- CONTROLS TOOLBAR --- */
+        .controls-container {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: 300px; /* Match invoice width for neatness */
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .control-group label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        select, input[type="number"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
         #invoice-container {
             width: 300px;
             height: 521px;
             position: relative;
-            margin: 20px 0;
-            border: 1px solid #ccc;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         .background-image {
@@ -85,37 +67,44 @@
             display: block;
         }
         
-        /* === NEW METHOD USING A DIV INSTEAD OF INPUT === */
+        /* === INPUT STYLING === */
         .info-input {
             position: absolute;
-            background-color: transparent;
+            background-color: transparent; /* See-through background */
             border: none;
-            outline: none;
+            outline: none; /* Remove blue outline */
             box-sizing: border-box;
-            font-family: 'Siemreap', 'Segoe UI', sans-serif;
-            font-size: 16pt;
+            
+            /* Default Font Settings (Will be overridden by JS) */
+            font-family: 'Siemreap', sans-serif;
+            font-size: 16px;
             font-weight: 700;
+            color: #000;
             
-            /* Using flexbox for reliable centering inside the div */
+            /* Text Alignment & Wrapping */
             display: flex;
-            align-items: center;
+            align-items: center; /* Center text vertically */
             padding: 0 5px;
+            line-height: 1.3; /* Allows multi-line text to breathe */
             
-            /* Allows the div to be typed in */
-            -webkit-user-modify: read-write;
-            overflow-wrap: break-word;
-            line-break: after-white-space;
+            /* Crucial for Copy/Paste */
+            white-space: pre-wrap;       /* Preserve standard line breaks */
+            overflow-wrap: break-word;   /* Break long words if necessary */
+            overflow: hidden;            /* Hide if it goes crazy long */
+            
+            -webkit-user-modify: read-write; /* Editable */
         }
         
-        /* Creates a fake placeholder for the contenteditable div */
+        /* Placeholder styling */
         .info-input:empty::before {
             content: attr(data-placeholder);
             font-family: 'Segoe UI', sans-serif;
-            color: #888;
+            color: #aaa;
             font-weight: 400;
             cursor: text;
         }
 
+        /* Positioning - Kept from your original */
         #name-input {
             top: 196px; 
             left: 67px;
@@ -127,7 +116,10 @@
             top: 283px; 
             left: 67px;
             width: 221px;
-            height: 55px; 
+            height: 55px;
+            /* Allow top alignment for long addresses? 
+               Uncomment below if you prefer text to start at top */
+            /* align-items: flex-start; padding-top: 10px; */ 
         }
 
         #phone-input {
@@ -144,24 +136,27 @@
             width: 111px;
             height: 31px;
             border: none;
-            background-color: #ffffff;
+            background-color: rgba(255,255,255,0.8); /* Slight white bg for readability */
             box-sizing: border-box;
             font-family: 'Segoe UI', sans-serif;
             font-size: 14pt; 
             font-weight: 700;
             padding: 0 5px;
+            text-align: right;
         }
         
         #save-button {
-            padding: 10px 20px;
+            margin-top: 20px;
+            padding: 12px 30px;
             font-size: 16px;
-            font-weight: normal;
+            font-weight: bold;
             color: white;
             background-color: #007bff;
             border: none;
             border-radius: 5px;
             cursor: pointer;
-            font-family: 'Segoe UI', sans-serif;
+            box-shadow: 0 4px 6px rgba(0,123,255,0.3);
+            transition: background 0.2s;
         }
 
         #save-button:hover {
@@ -170,95 +165,135 @@
     </style>
 </head>
 <body>
+
+    <div class="controls-container">
+        <div class="control-group">
+            <label for="font-family">Khmer Font</label>
+            <select id="font-family">
+                <option value="'Siemreap', sans-serif">Siemreap (Standard)</option>
+                <option value="'Battambang', cursive">Battambang</option>
+                <option value="'Moul', cursive">Moul (Bold Header)</option>
+                <option value="'Koulen', cursive">Koulen (Tall)</option>
+                <option value="'Suwannaphum', serif">Suwannaphum (Elegant)</option>
+                <option value="'Nokora', sans-serif">Nokora</option>
+                <option value="'Bokor', cursive">Bokor</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="font-size">Size (px)</label>
+            <input type="number" id="font-size" value="16" min="10" max="40">
+        </div>
+    </div>
     
     <div id="invoice-container">
         <img src="Demo.png" alt="Invoice Background" class="background-image">
         
-        <div id="name-input" class="info-input" contenteditable="true" data-placeholder="Enter name..."></div>
-        <div id="location-input" class="info-input" contenteditable="true" data-placeholder="Enter location..."></div>
-        <div id="phone-input" class="info-input" contenteditable="true" data-placeholder="Enter phone..."></div>
+        <div id="name-input" class="info-input" contenteditable="true" data-placeholder="ឈ្មោះ (Name)..."></div>
+        <div id="location-input" class="info-input" contenteditable="true" data-placeholder="ទីតាំង (Location)..."></div>
+        <div id="phone-input" class="info-input" contenteditable="true" data-placeholder="លេខទូរស័ព្ទ (Phone)..."></div>
         
         <input type="date" id="date-input">
     </div>
 
-    <button id="save-button">Save Image</button>
+    <button id="save-button">📥 Save Invoice Image</button>
 
     <script>
         document.addEventListener('DOMContentLoaded', (event) => {
-            // Get all the elements we need
             const saveButton = document.getElementById('save-button');
             const invoiceContainer = document.getElementById('invoice-container');
             const dateInput = document.getElementById('date-input');
-            const nameInput = document.getElementById('name-input');
-            const locationInput = document.getElementById('location-input');
-            const phoneInput = document.getElementById('phone-input');
+            const inputs = document.querySelectorAll('.info-input');
+            
+            const fontSelect = document.getElementById('font-family');
+            const sizeInput = document.getElementById('font-size');
 
-            // --- LOAD DATA FROM LOCALSTORAGE ---
-            // Function to load saved data when the page loads
+            // --- 1. HANDLE FONT CHANGES ---
+            function updateStyles() {
+                const selectedFont = fontSelect.value;
+                const selectedSize = sizeInput.value + 'px';
+
+                inputs.forEach(input => {
+                    input.style.fontFamily = selectedFont;
+                    input.style.fontSize = selectedSize;
+                });
+                
+                // Save settings to remember user preference
+                localStorage.setItem('prefFont', selectedFont);
+                localStorage.setItem('prefSize', sizeInput.value);
+            }
+
+            fontSelect.addEventListener('change', updateStyles);
+            sizeInput.addEventListener('input', updateStyles);
+
+            // --- 2. HANDLE "PASTE" (Clean formatting from FB/Telegram) ---
+            inputs.forEach(input => {
+                input.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    // Get plain text only
+                    const text = (e.clipboardData || window.clipboardData).getData('text');
+                    // Insert plain text at cursor
+                    document.execCommand('insertText', false, text);
+                });
+            });
+
+            // --- 3. LOAD SAVED DATA & PREFERENCES ---
             function loadData() {
-                // Load text for name, location, and phone
-                nameInput.textContent = localStorage.getItem('invoiceName') || '';
-                locationInput.textContent = localStorage.getItem('invoiceLocation') || '';
-                phoneInput.textContent = localStorage.getItem('invoicePhone') || '';
+                // Restore Text
+                document.getElementById('name-input').textContent = localStorage.getItem('invoiceName') || '';
+                document.getElementById('location-input').textContent = localStorage.getItem('invoiceLocation') || '';
+                document.getElementById('phone-input').textContent = localStorage.getItem('invoicePhone') || '';
 
-                // Load the date, or set to today if no date is saved
+                // Restore Date
                 const savedDate = localStorage.getItem('invoiceDate');
                 if (savedDate) {
                     dateInput.value = savedDate;
                 } else {
-                    // Set to today's date if nothing is saved
                     const today = new Date();
-                    const year = today.getFullYear();
-                    const month = String(today.getMonth() + 1).padStart(2, '0'); // Months are 0-based
-                    const day = String(today.getDate()).padStart(2, '0');
-                    dateInput.value = `${year}-${month}-${day}`;
+                    dateInput.value = today.toISOString().split('T')[0];
                 }
+                
+                // Restore Font Preference
+                const savedFont = localStorage.getItem('prefFont');
+                const savedSize = localStorage.getItem('prefSize');
+                
+                if (savedFont) fontSelect.value = savedFont;
+                if (savedSize) sizeInput.value = savedSize;
+                
+                updateStyles(); // Apply loaded styles
             }
 
-            // --- SAVE DATA TO LOCALSTORAGE ---
-            // Add event listeners to save data whenever it changes
-            nameInput.addEventListener('input', () => {
-                localStorage.setItem('invoiceName', nameInput.textContent);
-            });
-            locationInput.addEventListener('input', () => {
-                localStorage.setItem('invoiceLocation', locationInput.textContent);
-            });
-            phoneInput.addEventListener('input', () => {
-                localStorage.setItem('invoicePhone', phoneInput.textContent);
-            });
-            dateInput.addEventListener('input', () => {
-                localStorage.setItem('invoiceDate', dateInput.value);
-            });
+            // --- 4. AUTO-SAVE TEXT ---
+            document.getElementById('name-input').addEventListener('input', (e) => localStorage.setItem('invoiceName', e.target.textContent));
+            document.getElementById('location-input').addEventListener('input', (e) => localStorage.setItem('invoiceLocation', e.target.textContent));
+            document.getElementById('phone-input').addEventListener('input', (e) => localStorage.setItem('invoicePhone', e.target.textContent));
+            dateInput.addEventListener('input', () => localStorage.setItem('invoiceDate', dateInput.value));
 
-            // Call loadData when the page is ready
             loadData();
 
-            // --- HTML2CANVAS LOGIC (unchanged) ---
+            // --- 5. IMAGE SAVING (HTML2CANVAS) ---
             saveButton.addEventListener('click', () => {
+                // Hide placeholders before saving if empty (optional aesthetic fix)
+                inputs.forEach(i => { if(i.textContent.trim() === '') i.classList.add('hide-placeholder'); });
+
                 html2canvas(invoiceContainer, {
-                    scale: 2, 
+                    scale: 3, // Higher scale for better quality
                     useCORS: true,
-                    
-                    onclone: (clonedDoc) => {
-                        const style = clonedDoc.createElement('style');
-                        style.innerHTML = `
-                            #date-input::-webkit-calendar-picker-indicator {
-                                display: none !important;
-                            }
-                        `;
-                        clonedDoc.head.appendChild(style);
-                    }
+                    backgroundColor: null
                 }).then(canvas => {
                     const link = document.createElement('a');
                     link.href = canvas.toDataURL('image/png');
-                    link.download = 'Pisey-Invoice.png';
+                    link.download = `Invoice-${document.getElementById('name-input').textContent || 'Pisey'}.png`;
                     link.click();
+                    
+                    // Show placeholders again
+                    inputs.forEach(i => i.classList.remove('hide-placeholder'));
                 }).catch(err => {
-                    console.error('Oops, something went wrong!', err);
+                    console.error('Error:', err);
+                    alert("Error saving image. Make sure image is on same server.");
                 });
             });
         });
     </script>
-
 </body>
 </html>
